@@ -1,0 +1,409 @@
+{
+  "RF": {
+    "test": {
+      "n": 26,
+      "n_pos": 9,
+      "AUROC": 0.8169934640522876,
+      "AP": 0.7165093620975973,
+      "F1": 0.6206896551724138,
+      "Acc": 0.5769230769230769,
+      "recall": 1.0,
+      "specificity": 0.35294117647058826,
+      "precision": 0.45,
+      "thr": 0.48490061808348156,
+      "ECE": 0.2572185472179244,
+      "Brier": 0.24250240568608433,
+      "confusion": {
+        "tn": 6,
+        "fp": 11,
+        "fn": 0,
+        "tp": 9
+      },
+      "AUROC_CI": [
+        0.6338235294117647,
+        0.9477124183006536
+      ],
+      "AP_CI": [
+        0.5098979955229955,
+        0.9194873336540004
+      ],
+      "AUROC_CI_person_cluster": [
+        0.6339869281045751,
+        0.9632352941176471
+      ],
+      "AP_CI_person_cluster": [
+        0.5253746947496948,
+        0.9375157828282827
+      ],
+      "ECE_uncalibrated": 0.23453846153846156,
+      "Brier_uncalibrated": 0.17578661538461537,
+      "person_level_AUROC": 0.8529411764705882,
+      "person_level_n": {
+        "dementia": 8,
+        "control": 17
+      }
+    },
+    "validation": {
+      "n": 58,
+      "n_pos": 45,
+      "AUROC": 0.6615384615384615,
+      "AP": 0.88018880158762,
+      "F1": 0.8,
+      "Acc": 0.7068965517241379
+    },
+    "temperature": 19.999888250192978,
+    "youden_j_val": 0.29401709401709397,
+    "n_pca_components": 10,
+    "rf_seed_spread": {
+      "AUROC": {
+        "mean": 0.768954248366013,
+        "std": 0.017968904051401252,
+        "min": 0.741830065359477,
+        "max": 0.7941176470588235
+      },
+      "AP": {
+        "mean": 0.6524162311907409,
+        "std": 0.019684515983280287,
+        "min": 0.6167789001122335,
+        "max": 0.675
+      },
+      "F1": {
+        "mean": 0.5964532019704433,
+        "std": 0.020755752318590677,
+        "min": 0.5517241379310345,
+        "max": 0.6206896551724138
+      },
+      "Acc": {
+        "mean": 0.5423076923076924,
+        "std": 0.021832546622982552,
+        "min": 0.5,
+        "max": 0.5769230769230769
+      },
+      "thr": {
+        "mean": 0.4836813909589022,
+        "std": 0.0009193805513682596,
+        "min": 0.48236365934231973,
+        "max": 0.48504122828352797
+      }
+    }
+  },
+  "GBDT": {
+    "test": {
+      "n": 26,
+      "n_pos": 9,
+      "AUROC": 0.7124183006535948,
+      "AP": 0.5894870618812827,
+      "F1": 0.5714285714285714,
+      "Acc": 0.6538461538461539,
+      "recall": 0.6666666666666666,
+      "specificity": 0.6470588235294118,
+      "precision": 0.5,
+      "thr": 0.4813120727230676,
+      "ECE": 0.13998165802257045,
+      "Brier": 0.2373885796752891,
+      "confusion": {
+        "tn": 11,
+        "fp": 6,
+        "fn": 3,
+        "tp": 6
+      },
+      "AUROC_CI": [
+        0.4967320261437908,
+        0.8825163398692802
+      ],
+      "AP_CI": [
+        0.3983019849302744,
+        0.8370565302144248
+      ],
+      "AUROC_CI_person_cluster": [
+        0.5058823529411764,
+        0.9044117647058824
+      ],
+      "AP_CI_person_cluster": [
+        0.4034508070054945,
+        0.8559598214285714
+      ],
+      "ECE_uncalibrated": 0.265913428253937,
+      "Brier_uncalibrated": 0.2387404475160723,
+      "person_level_AUROC": 0.7352941176470589,
+      "person_level_n": {
+        "dementia": 8,
+        "control": 17
+      }
+    },
+    "validation": {
+      "n": 58,
+      "n_pos": 45,
+      "AUROC": 0.6991452991452991,
+      "AP": 0.8859553966686224,
+      "F1": 0.759493670886076,
+      "Acc": 0.6724137931034483
+    },
+    "temperature": 19.999869682281666,
+    "youden_j_val": 0.3589743589743589,
+    "n_pca_components": 10
+  },
+  "ADA": {
+    "test": {
+      "n": 26,
+      "n_pos": 9,
+      "AUROC": 0.8366013071895424,
+      "AP": 0.7757196020353916,
+      "F1": 0.631578947368421,
+      "Acc": 0.7307692307692307,
+      "recall": 0.6666666666666666,
+      "specificity": 0.7647058823529411,
+      "precision": 0.6,
+      "thr": 0.4988133400914792,
+      "ECE": 0.22613127474636383,
+      "Brier": 0.24664857052024275,
+      "confusion": {
+        "tn": 13,
+        "fp": 4,
+        "fn": 3,
+        "tp": 6
+      },
+      "AUROC_CI": [
+        0.6534313725490195,
+        0.9673202614379085
+      ],
+      "AP_CI": [
+        0.5835674835236239,
+        0.9480224867724865
+      ],
+      "AUROC_CI_person_cluster": [
+        0.6524064171122994,
+        0.9852941176470588
+      ],
+      "AP_CI_person_cluster": [
+        0.5884696516933359,
+        0.975
+      ],
+      "ECE_uncalibrated": 0.19583424850354486,
+      "Brier_uncalibrated": 0.19664541004926675,
+      "person_level_AUROC": 0.8676470588235294,
+      "person_level_n": {
+        "dementia": 8,
+        "control": 17
+      }
+    },
+    "validation": {
+      "n": 58,
+      "n_pos": 45,
+      "AUROC": 0.6008547008547008,
+      "AP": 0.8392880621837058,
+      "F1": 0.6575342465753424,
+      "Acc": 0.5689655172413793
+    },
+    "temperature": 19.999913717621233,
+    "youden_j_val": 0.22564102564102562,
+    "n_pca_components": 10
+  },
+  "ablation_test": [
+    {
+      "removed": "none (full)",
+      "test_AUROC_seed42": 0.817,
+      "test_AUROC_mean10": 0.769,
+      "test_AUROC_sd10": 0.018,
+      "val_AUROC_seed42": 0.6615,
+      "drop_vs_full_seed42": 0.0,
+      "drop_vs_full_mean10": 0.0
+    },
+    {
+      "removed": "blink",
+      "test_AUROC_seed42": 0.7908,
+      "test_AUROC_mean10": 0.7843,
+      "test_AUROC_sd10": 0.0116,
+      "val_AUROC_seed42": 0.6598,
+      "drop_vs_full_seed42": 0.0261,
+      "drop_vs_full_mean10": -0.0154
+    },
+    {
+      "removed": "eyelid",
+      "test_AUROC_seed42": 0.7974,
+      "test_AUROC_mean10": 0.7941,
+      "test_AUROC_sd10": 0.0107,
+      "val_AUROC_seed42": 0.7265,
+      "drop_vs_full_seed42": 0.0196,
+      "drop_vs_full_mean10": -0.0252
+    },
+    {
+      "removed": "mouth",
+      "test_AUROC_seed42": 0.7157,
+      "test_AUROC_mean10": 0.7092,
+      "test_AUROC_sd10": 0.0245,
+      "val_AUROC_seed42": 0.6265,
+      "drop_vs_full_seed42": 0.1013,
+      "drop_vs_full_mean10": 0.0598
+    },
+    {
+      "removed": "brow",
+      "test_AUROC_seed42": 0.6405,
+      "test_AUROC_mean10": 0.6464,
+      "test_AUROC_sd10": 0.013,
+      "val_AUROC_seed42": 0.5171,
+      "drop_vs_full_seed42": 0.1765,
+      "drop_vs_full_mean10": 0.1225
+    },
+    {
+      "removed": "gaze",
+      "test_AUROC_seed42": 0.8235,
+      "test_AUROC_mean10": 0.8078,
+      "test_AUROC_sd10": 0.0123,
+      "val_AUROC_seed42": 0.653,
+      "drop_vs_full_seed42": -0.0065,
+      "drop_vs_full_mean10": -0.0389
+    },
+    {
+      "removed": "head",
+      "test_AUROC_seed42": 0.732,
+      "test_AUROC_mean10": 0.7712,
+      "test_AUROC_sd10": 0.0188,
+      "val_AUROC_seed42": 0.5308,
+      "drop_vs_full_seed42": 0.085,
+      "drop_vs_full_mean10": -0.0023
+    }
+  ],
+  "splits": {
+    "fit (80% of train)": {
+      "clips": 110,
+      "dementia_clips": 43,
+      "control_clips": 67,
+      "dementia_persons": 9,
+      "control_persons": 67,
+      "dementia_person_ids": [
+        "P09",
+        "P10",
+        "P14",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P21",
+        "P22"
+      ]
+    },
+    "validation (20% of train)": {
+      "clips": 58,
+      "dementia_clips": 45,
+      "control_clips": 13,
+      "dementia_persons": 5,
+      "control_persons": 13,
+      "dementia_person_ids": [
+        "P11",
+        "P12",
+        "P13",
+        "P15",
+        "P20"
+      ]
+    },
+    "test": {
+      "clips": 26,
+      "dementia_clips": 9,
+      "control_clips": 17,
+      "dementia_persons": 8,
+      "control_persons": 17,
+      "dementia_person_ids": [
+        "P01",
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ]
+    },
+    "excluded (< min windows)": [
+      {
+        "video_id": "L7ESquhxFeM",
+        "label": "dementia",
+        "person_id": "P06",
+        "orig_split": "test",
+        "n_windows": 0
+      },
+      {
+        "video_id": "SOlXTTqW2kA",
+        "label": "dementia",
+        "person_id": "P16",
+        "orig_split": "train",
+        "n_windows": 1
+      },
+      {
+        "video_id": "zZp4R12V184",
+        "label": "Normotypical",
+        "person_id": "P42",
+        "orig_split": "train",
+        "n_windows": 0
+      },
+      {
+        "video_id": "q5gl8hmG5AY",
+        "label": "Normotypical",
+        "person_id": "P45",
+        "orig_split": "train",
+        "n_windows": 0
+      },
+      {
+        "video_id": "mmQcX6HpCGs",
+        "label": "Normotypical",
+        "person_id": "P72",
+        "orig_split": "train",
+        "n_windows": 2
+      }
+    ]
+  },
+  "paper": {
+    "RF": {
+      "AUROC": 0.953,
+      "AP": 0.961,
+      "F1": 0.851,
+      "Acc": 0.857,
+      "thr": 0.636,
+      "AUROC_CI": [
+        0.912,
+        0.984
+      ],
+      "AP_CI": [
+        0.928,
+        0.986
+      ],
+      "recall": 0.771,
+      "specificity": 0.953,
+      "ECE": 0.268,
+      "Brier": 0.168
+    },
+    "ADA": {
+      "AUROC": 0.902,
+      "AP": 0.919,
+      "F1": 0.741,
+      "Acc": 0.769,
+      "thr": 0.69
+    },
+    "GBDT": {
+      "AUROC": 0.893,
+      "AP": 0.925,
+      "F1": 0.844,
+      "Acc": 0.846,
+      "thr": 0.522
+    }
+  },
+  "settings": {
+    "seed": 42,
+    "bootstrap_n": 2000,
+    "val_fraction": 0.2,
+    "feature_rule": "splices_only",
+    "features": [
+      "mean_ilr1_blink_vs_rest",
+      "mean_ilr2_eyelid_vs_rest",
+      "mean_ilr3_mouth_vs_rest",
+      "mean_ilr4_brow_vs_rest",
+      "mean_ilr5_gaze_vs_rest",
+      "std_ilr1_blink_vs_rest",
+      "std_ilr2_eyelid_vs_rest",
+      "std_ilr3_mouth_vs_rest",
+      "std_ilr4_brow_vs_rest",
+      "std_ilr5_gaze_vs_rest"
+    ],
+    "min_windows_per_clip": 3
+  }
+}
