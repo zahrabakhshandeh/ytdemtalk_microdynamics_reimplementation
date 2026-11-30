@@ -1,6 +1,9 @@
-# per-video intermediates contain facial landmarks of real people: never commit
+# features: only the per-clip summary tables are committed
+features/*
+!features/clip_info.csv
+!features/clips.csv
+!features/windows.parquet
 cache/
-features/
 logs/
 videos/
 videos_local/
