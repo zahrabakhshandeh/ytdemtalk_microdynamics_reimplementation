@@ -4,7 +4,7 @@ This is an independent implementation, written from the paper text, of:
 
 > Cenacchi F, Cao L, McEwan M, Richards D. *Passive dementia screening via facial temporal micro-dynamics analysis of in-the-wild talking-head video.* arXiv:2511.13802v2, 2025.
 
-The paper has no public code. We follow every step it states. Every value it does not give was fixed before any test result was seen, and is marked `[ours]` in `config.yaml`.
+The paper has no public code. We follow every step it states. Every value it does not give is marked [ours] in config.yaml.
 
 The code runs one protocol: Stats + PCA + Random Forest (plus GBDT and AdaBoost, as in the paper's Table 1) on the **released YT-DemTalk train / test split**.
 
@@ -43,12 +43,23 @@ How the 199 clips were chosen and prepared:
 ```
 .
 ├── config.yaml
+├── features                    <- clip feature tables (committed; created by build_features.py)
+│   ├── clip_info.csv           per-clip windows, cuts, validity and baseline values
+│   ├── clips.csv               the 10 ILR features per clip used by the model (194 clips)
+│   └── windows.parquet         per-window activities and ILR values (5,782 windows)
 ├── metadata.csv
 ├── models
 │   ├── canonical_face_model.obj
 │   ├── face_landmarker.task
 │   └── NOTICE.md
 ├── requirements.txt
+├── results
+│   └── protocol_A              <- results reported in this README (committed)
+│       ├── metrics.json
+│       ├── table1.md
+│       ├── predictions.csv
+│       ├── ablation_test.csv
+│       └── fig3–fig7 (*.png)
 ├── run_colab.ipynb             <- all steps to run the project, as Colab cells
 ├── scripts
 │   ├── build_features.py
