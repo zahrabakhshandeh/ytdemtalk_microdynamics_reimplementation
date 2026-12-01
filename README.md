@@ -15,13 +15,13 @@ Test set: 26 clips (9 dementia clips from 8 persons, 17 controls).
 | Stats + PCA + RF | AUROC [95% CI] | AP | F1 | Acc |
 |---|---|---|---|---|
 | Paper | 0.953 [0.912–0.984] | 0.961 | 0.851 | 0.857 |
-| **Ours, seed 42** | **0.817** [0.634–0.948] | **0.717** | 0.621 | 0.577 |
+| **Ours, seed 42** | **0.817** [0.634–0.948]; person-cluster [0.634–0.963] | **0.717** | 0.621 | 0.577 |
 | Ours, RF seeds 0–9 | 0.769 ± 0.018 | 0.652 ± 0.020 | | |
 
 GBDT: 0.712 (paper 0.893). AdaBoost: 0.837 (paper 0.902).
 
 Four independent runs from the raw videos gave identical numbers.
-
+CIs are 95% bootstrap intervals (2,000 resamples): clip-level, and person-cluster (all clips of a person resampled together).
 ## Data
 
 The videos are **not** included. `metadata.csv` lists the 199 clips used, with these columns:
