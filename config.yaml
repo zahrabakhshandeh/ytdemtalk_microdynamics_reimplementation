@@ -1,7 +1,7 @@
 
 paths:
-  video_root: /path/to/videos_root               # folder containing videos/Dementia/... and videos/Normal/... (see metadata.csv video_path)
-  local_video_cache: /path/to/local_video_copy   # fast local disk; each video is copied here before processing
+  video_root: .                  # folder that contains videos/Dementia and videos/Normal; "." = this repository
+  local_video_cache: .           # "." = read the videos where they are; on Colab use /content/videos_local (fast local copy)
   metadata: metadata.csv                         # relative to the project folder
   cache_dir: cache                               # per-frame outputs of scripts/extract.py
   features_dir: features                         # outputs of scripts/build_features.py
