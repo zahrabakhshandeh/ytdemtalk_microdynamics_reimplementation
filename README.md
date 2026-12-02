@@ -22,6 +22,10 @@ GBDT: 0.712 (paper 0.893). AdaBoost: 0.837 (paper 0.902).
 
 Four independent runs from the raw videos gave identical numbers.
 CIs are 95% bootstrap intervals (2,000 resamples): clip-level, and person-cluster (all clips of a person resampled together).
+
+
+At the threshold chosen on the validation part (0.485), RF labels 20 of the 26 test clips as dementia (TP 9, FN 0, TN 6, FP 11; recall 1.000, specificity 0.353). Its accuracy (0.577) is below the majority-class baseline of 0.654 (all clips called control). All numbers are in `results/protocol_A/metrics.json`.
+
 ## Data
 
 The videos are **not** included. `metadata.csv` lists the 199 clips used, with these columns:
