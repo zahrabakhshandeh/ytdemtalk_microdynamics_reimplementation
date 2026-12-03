@@ -15,16 +15,16 @@ Test set: 26 clips (9 dementia clips from 8 persons, 17 controls).
 | Stats + PCA + RF | AUROC [95% CI] | AP | F1 | Acc |
 |---|---|---|---|---|
 | Paper | 0.953 [0.912–0.984] | 0.961 | 0.851 | 0.857 |
-| **Ours, seed 42** | **0.817** [0.634–0.948]; person-cluster [0.634–0.963] | **0.717** | 0.621 | 0.577 |
-| Ours, RF seeds 0–9 | 0.769 ± 0.018 | 0.652 ± 0.020 | | |
+| **Ours, seed 42** | **0.853** [0.686–0.974]; person-cluster [0.691–0.978] | **0.714** | 0.200 | 0.692 |
+| Ours, RF seeds 0–9 | 0.820 ± 0.015 | 0.681 ± 0.036 | 0.548 ± 0.092 | 0.708 ± 0.032 |
 
-GBDT: 0.712 (paper 0.893). AdaBoost: 0.837 (paper 0.902).
+GBDT: 0.784 (paper 0.893). AdaBoost: 0.627 (paper 0.902).
 
-Four independent runs from the raw videos gave identical numbers.
+Independent runs from the raw videos gave identical numbers.
 CIs are 95% bootstrap intervals (2,000 resamples): clip-level, and person-cluster (all clips of a person resampled together).
 
 
-At the threshold chosen on the validation part (0.485), RF labels 20 of the 26 test clips as dementia (TP 9, FN 0, TN 6, FP 11; recall 1.000, specificity 0.353). Its accuracy (0.577) is below the majority-class baseline of 0.654 (all clips called control). All numbers are in `results/protocol_A/metrics.json`.
+Temperature and threshold are fit on person-grouped out-of-fold predictions of the training split (StratifiedGroupKFold(5) by person); the model is fit on all 168 training clips. These out-of-fold predictions are near chance (AUROC 0.509), so the temperature reaches its upper bound (20) and the threshold (0.510) is unstable: at seed 42 RF labels only 1 of the 26 test clips as dementia (TP 1, FN 8, TN 17, FP 0; recall 0.111, specificity 1.000), and F1 over seeds 0–9 is 0.548 ± 0.092. Accuracy (0.692) is close to the majority-class baseline of 0.654 (all clips called control). All numbers are in `results/protocol_A/metrics.json`.
 
 ## Data
 
@@ -90,11 +90,11 @@ How the 199 clips were chosen and prepared:
 - Each file is named `<video_id>.mp4`, exactly as in the `video_path` column of `metadata.csv` (for example `videos/Dementia/uAlkCMfTASQ.mp4`).
 - `videos/` is listed in `.gitignore`, so it is never committed.
 
-The run creates four more folders in the repository root. They are not committed either:
-- `cache/`: per-frame data, about 0.8 GB;
-- `features/`: clip features;
-- `results/`: `results/protocol_A/` holds tables, metrics and figures;
-- `logs/`: extraction logs.
+The run creates four more folders in the repository root:
+- `cache/`: per-frame data, about 0.8 GB (not committed);
+- `logs/`: extraction logs (not committed);
+- `features/`: clip features; only `clips.csv`, `clip_info.csv` and `windows.parquet` are committed;
+- `results/`: `results/protocol_A/` holds tables, metrics and figures (committed).
 
 ## Setup
 
@@ -119,7 +119,7 @@ Next, check the two paths in `config.yaml`:
 
 ```yaml
 video_root: .                              # "." = the repository root, which contains videos/
-local_video_cache: /content/videos_local   # each video is copied here first (fast local disk on Colab)
+local_video_cache: .                       # "." = read the videos where they are; on Colab use /content/videos_local
 ```
 
 If your videos are somewhere else, set `video_root` to the folder that **contains** `videos/`.
@@ -154,6 +154,6 @@ PYTHONPATH=. python scripts/protocol_a.py
 
 Expected output:
 - `build_features.py` reports `5782 usable windows; 194 / 199 clips`.
-- `protocol_a.py` prints `RF {'AUROC': 0.817, 'AP': 0.717, ...}`.
+- `protocol_a.py` prints `RF {'AUROC': 0.853, 'AP': 0.714, ...}`.
 
 All results go to `results/protocol_A/`: `table1.md`, `metrics.json`, `predictions.csv` and the figures.

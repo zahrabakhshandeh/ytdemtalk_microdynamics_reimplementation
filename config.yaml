@@ -8,7 +8,7 @@ paths:
   results_dir: results                           # outputs of scripts/protocol_a.py
 
 seeds:
-  global: 42                    # [ours] validation split, models and bootstrap
+  global: 42                    # [ours] out-of-fold split, models and bootstrap
 
 extraction:
   target_fps: 15                # [ours] every clip decoded at 15 fps (ffmpeg fps filter); all rates are per second
@@ -71,9 +71,10 @@ model:                          # [paper] StandardScaler -> PCA -> Random Forest
   # GBDT and AdaBoost: scikit-learn defaults with balanced sample weights [ours]
 
 calibration:
-  val_fraction: 0.2             # [ours] person-disjoint validation part of the training split (one StratifiedGroupKFold(5) fold)
+  oof_folds: 5                  # [ours] temperature and threshold fit on person-grouped out-of-fold predictions
+                                #        (StratifiedGroupKFold(5) by person); the model is fit on the whole training split
   # fixed in src/evaluate.py: temperature on the logit of the RF probability (NLL, T in [0.05, 20]) [paper: temperature];
-  # threshold = Youden's J on the calibrated validation probabilities [paper]
+  # threshold = Youden's J on the calibrated out-of-fold probabilities [paper]
 
 evaluation:
   bootstrap_n: 2000             # [paper: stratified bootstrap 95% CI; number ours]

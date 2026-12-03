@@ -37,14 +37,6 @@ def fit_pipeline(pipe, X, y, head, boost_balanced=True):
     return pipe.fit(X, y, clf__sample_weight=compute_sample_weight("balanced", y))
 
 
-def val_split(groups, y, cfg, seed):
-    """Person-disjoint validation part of the training data: one fold of StratifiedGroupKFold(round(1/frac))."""
-    k = int(round(1 / cfg["calibration"]["val_fraction"]))
-    sgk = StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=seed)
-    fit_idx, val_idx = next(sgk.split(np.zeros(len(y)), y, groups))
-    return fit_idx, val_idx
-
-
 #calibration
 P_CLIP = 1e-3
 
@@ -122,3 +114,15 @@ def bootstrap_ci(p, y, n, seed, groups=None, alpha=0.05):
         ap.append(average_precision_score(y[idx], p[idx]))
     q = [100 * alpha / 2, 100 * (1 - alpha / 2)]
     return {"AUROC_CI": [float(v) for v in np.percentile(au, q)], "AP_CI": [float(v) for v in np.percentile(ap, q)]}
+
+def oof_proba(head, X, y, groups, cfg, seed):
+    """Person-grouped out-of-fold probabilities for every training clip: each fold is predicted by a
+    pipeline fit on the other folds, so no clip is predicted by a model that saw its person."""
+    k = cfg["calibration"]["oof_folds"]
+    sgk = StratifiedGroupKFold(n_splits=k, shuffle=True, random_state=seed)
+    p = np.full(len(y), np.nan)
+    for fit_idx, val_idx in sgk.split(np.zeros(len(y)), y, groups):
+        pipe = fit_pipeline(make_pipeline(head, cfg, seed), X[fit_idx], y[fit_idx], head)
+        p[val_idx] = pipe.predict_proba(X[val_idx])[:, 1]
+    assert not np.isnan(p).any()
+    return p

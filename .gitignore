@@ -10,3 +10,4 @@ videos_local/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+_old_run/
